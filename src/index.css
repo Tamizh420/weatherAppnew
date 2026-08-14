@@ -1,68 +1,85 @@
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@theme {
+  /* New Docket UI Palette */
+  --color-app-bg: #f6f1e6; /* Parchment canvas */
+  --color-app-sidebar-top: #132920; /* Deep pine */
+  --color-app-sidebar-bottom: #0b1a14;
+  --color-app-ticket: #fffdf8; /* Off-white ticket cards */
+  
+  --color-app-primary: #c1571f; /* Burnt Sienna */
+  --color-app-primary-hover: #a64919;
+  --color-app-claimed: #d79c3b; /* Amber */
+  --color-app-available: #5b7f5e; /* Sage Green */
+  --color-app-expiring: #b8462f; /* Rust Red */
+  
+  --color-app-text: #2b2b2b;
+  --color-app-text-muted: #6b665c;
+  --color-app-border: #e3dcd1;
+  --color-app-card: #ffffff;
+  --color-app-card-hover: #fafafa;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --font-sans: 'Inter', sans-serif;
+  --font-brand: 'Fraunces', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  @apply bg-app-bg text-app-text antialiased;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
+/* Explicit Font Classes to guarantee custom fonts load */
+.font-brand { font-family: 'Fraunces', serif !important; }
+.font-mono { font-family: 'IBM Plex Mono', monospace !important; }
+.font-sans { font-family: 'Inter', sans-serif !important; }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
+@layer components {
+  /* Glassmorphism / Panel Utilities */
+  .glass-panel {
+    @apply bg-app-card border border-app-border shadow-sm;
+  }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+  .glass-panel-hover {
+    @apply hover:bg-app-card-hover hover:border-gray-300 transition-all duration-300 hover:shadow-md;
   }
-  a:hover {
-    color: #747bff;
+
+  /* Form Inputs */
+  .input-glass {
+    @apply w-full bg-white border border-app-border rounded-xl px-4 py-3 text-app-text placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-app-primary focus:border-app-primary transition-all shadow-sm;
   }
-  button {
-    background-color: #f9f9f9;
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-app-primary hover:bg-[#C86646] text-white rounded-xl px-6 py-3 font-medium transition-all active:scale-95 flex items-center justify-center gap-2;
   }
-} */
+
+  .btn-accent {
+    @apply bg-white hover:bg-gray-50 text-app-text border border-gray-300 rounded-xl px-6 py-3 font-medium transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-50 hover:bg-red-100 text-red-600 border border-red-100 rounded-xl px-6 py-3 font-medium transition-all active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-glass {
+    @apply bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 rounded-xl px-6 py-3 font-medium transition-all active:scale-95 flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider shrink-0 border;
+  }
+  .badge-free {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-100;
+  }
+  .badge-paid {
+    @apply bg-amber-50 text-amber-700 border-amber-100;
+  }
+  .badge-info {
+    @apply bg-blue-50 text-blue-700 border-blue-100;
+  }
+  .badge-danger {
+    @apply bg-red-50 text-red-700 border-red-100;
+  }
+}

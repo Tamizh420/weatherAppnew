@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "./User.css"; // We'll create this CSS file
-
 function WeatherApp() {
   const [city, setCity] = useState("New York");
   const [weather, setWeather] = useState(null);

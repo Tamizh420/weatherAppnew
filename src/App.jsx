@@ -8,7 +8,8 @@ import Dashboard from './pages/Dashboard';
 import MyListings from './pages/MyListings';
 import Orders from './pages/Orders';
 import Browse from './pages/Browse';
-
+import AdminDashboard from './pages/AdminDashboard';
+import AdminUsers from './pages/AdminUsers';
 const ProtectedRoute = ({ children }) => {
   const { user } = useAuth();
   if (!user) {
@@ -34,6 +35,8 @@ const App = () => {
           <Route path="browse" element={<Browse />} />
           <Route path="mylistings" element={<MyListings />} />
           <Route path="orders" element={<Orders />} />
+          <Route path="admin/dashboard" element={<AdminDashboard />} />
+          <Route path="admin/users" element={<AdminUsers />} />
         </Route>
       </Routes>
     </Router>

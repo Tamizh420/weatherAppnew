@@ -9,14 +9,6 @@ const Layout = () => {
   return (
     <div className="flex h-screen bg-[#f6f1e6] text-[#2b2b2b] font-sans relative overflow-hidden">
       
-      {/* SVG Filter for Rubber Stamp Texture */}
-      <svg style={{ position: 'absolute', width: 0, height: 0 }} aria-hidden="true">
-        <filter id="stamp-texture" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" result="noise" />
-          <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 -2.5 1.5" in="noise" result="texture" />
-          <feComposite operator="in" in="SourceGraphic" in2="texture" />
-        </filter>
-      </svg>
 
       {/* Sidebar */}
       <aside className="w-72 bg-gradient-to-b from-[#132920] to-[#0b1a14] text-gray-200 border-r border-[#152e24] flex flex-col z-50 transition-transform">
@@ -60,7 +52,7 @@ const Layout = () => {
         </nav>
 
         <div className="p-4 mt-auto">
-          <div className="flex items-center gap-3 p-4 bg-white/5 rounded-xl mb-4 border border-white/5 shadow-sm">
+          <NavLink to="/profile" className="flex items-center gap-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl mb-4 border border-white/5 shadow-sm transition-colors cursor-pointer">
             <div className="w-10 h-10 rounded-full bg-[#c1571f] text-white flex items-center justify-center font-bold text-lg">
               {user?.name?.charAt(0).toUpperCase()}
             </div>
@@ -68,7 +60,7 @@ const Layout = () => {
               <p className="font-semibold text-sm text-white truncate">{user?.name}</p>
               <p className="text-xs text-gray-400 uppercase tracking-wider font-medium mt-1">{user?.role}</p>
             </div>
-          </div>
+          </NavLink>
           <button onClick={logout} className="w-full flex items-center gap-3 px-6 py-4 text-[#b8462f] border-t border-white/5 hover:text-red-400 transition-colors font-semibold">
             <LogOut size={18} />
             Logout

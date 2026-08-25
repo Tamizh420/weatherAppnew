@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-import { Plus, Package, Edit, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Package, Edit, Trash2, Eye } from 'lucide-react';
 import PostListingModal from '../components/PostListingModal';
 
 const MyListings = () => {
@@ -10,6 +11,10 @@ const MyListings = () => {
   const [deletingIds, setDeletingIds] = useState(new Set());
 
   const [timeState, setTimeState] = useState(Date.now());
+  
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 5;
 
   useEffect(() => {
     fetchListings();
@@ -131,8 +136,11 @@ const MyListings = () => {
               <span>No active dockets found.</span>
             </div>
           ) : (
-            listings.map((listing) => {
-              const relTime = getRelativeTime(listing.expiresAt);
+            (() => {
+              const totalPages = Math.ceil(listings.length / itemsPerPage);
+              const paginatedListings = listings.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+              return paginatedListings.map((listing) => {
+                const relTime = getRelativeTime(listing.expiresAt);
               
               let stampColors = 'text-[#3f5e42] bg-[#5b7f5e]/10 border-[#5b7f5e]';
               let statusText = listing.status;
@@ -169,7 +177,7 @@ const MyListings = () => {
                   
                   <div className="flex w-full md:w-auto justify-between md:justify-start items-center mt-2 md:mt-0">
                     <span className="md:hidden text-[11px] uppercase text-[#a39e93] font-semibold tracking-wider">Status</span>
-                    <span className={`inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[10.5px] font-bold px-3 py-1.5 [filter:url(#stamp-texture)] select-none ${stampColors}`}>{statusText}</span>
+                    <span className={`inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[11px] font-extrabold px-3 py-1.5 select-none ${stampColors}`}>{statusText}</span>
                   </div>
                   
                   <div className="flex flex-col items-end md:items-start font-mono mt-1 md:mt-0 pt-2 md:pt-0 w-full md:w-auto">
@@ -182,7 +190,14 @@ const MyListings = () => {
                     </span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 md:static md:text-right w-full md:w-auto mt-2 md:mt-0 pt-3 md:pt-0 border-t border-dashed border-[#e3dcd1] md:border-t-0 flex justify-end">
+                  <div className="absolute top-4 right-4 md:static md:text-right w-full md:w-auto mt-2 md:mt-0 pt-3 md:pt-0 border-t border-dashed border-[#e3dcd1] md:border-t-0 flex justify-end gap-2">
+                     <Link 
+                       to={`/listings/${listing._id}`}
+                       className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" 
+                       title="View Details"
+                     >
+                       <Eye size={20} />
+                     </Link>
                      <button 
                        className="p-2 text-gray-400 hover:text-[#b8462f] hover:bg-red-50 rounded-lg transition-colors" 
                        onClick={() => handleDelete(listing._id)}
@@ -194,8 +209,28 @@ const MyListings = () => {
                 </div>
               );
             })
+            })()
           )}
         </div>
+        {listings.length > itemsPerPage && (
+          <div className="flex justify-between items-center px-8 py-4 border-t border-dashed border-[#e3dcd1] bg-white/50">
+            <button 
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-4 py-2 text-sm font-medium text-[#6b665c] bg-white border border-[#e3dcd1] rounded-lg disabled:opacity-50 hover:bg-gray-50 transition-colors"
+            >
+              Previous
+            </button>
+            <span className="text-sm font-mono text-[#6b665c]">Page {currentPage} of {Math.ceil(listings.length / itemsPerPage)}</span>
+            <button 
+              onClick={() => setCurrentPage(p => Math.min(Math.ceil(listings.length / itemsPerPage), p + 1))}
+              disabled={currentPage === Math.ceil(listings.length / itemsPerPage)}
+              className="px-4 py-2 text-sm font-medium text-[#6b665c] bg-white border border-[#e3dcd1] rounded-lg disabled:opacity-50 hover:bg-gray-50 transition-colors"
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -72,7 +72,7 @@ const AdminDashboard = () => {
              </div>
              <p className="text-4xl font-brand font-bold text-[#132920]">{stats?.listingStats?.active || 0}</p>
              <div className="mt-4 pt-4 border-t border-dashed border-[#e3dcd1]">
-               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[10.5px] font-bold px-3 py-1.5 [filter:url(#stamp-texture)] select-none text-[#3f5e42] bg-[#5b7f5e]/10 border-[#5b7f5e]">AVAILABLE</span>
+               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[11px] font-extrabold px-3 py-1.5 select-none text-[#3f5e42] bg-[#5b7f5e]/10 border-[#5b7f5e]">AVAILABLE</span>
              </div>
           </div>
 
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
              </div>
              <p className="text-4xl font-brand font-bold text-[#132920]">{stats?.listingStats?.claimed || 0}</p>
              <div className="mt-4 pt-4 border-t border-dashed border-[#e3dcd1]">
-               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[10.5px] font-bold px-3 py-1.5 [filter:url(#stamp-texture)] select-none text-[#d79c3b] bg-[#d79c3b]/10 border-[#d79c3b]">CLAIMED</span>
+               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[11px] font-extrabold px-3 py-1.5 select-none text-[#d79c3b] bg-[#d79c3b]/10 border-[#d79c3b]">CLAIMED</span>
              </div>
           </div>
 
@@ -100,7 +100,7 @@ const AdminDashboard = () => {
              </div>
              <p className="text-4xl font-brand font-bold text-[#132920]">{stats?.listingStats?.expired || 0}</p>
              <div className="mt-4 pt-4 border-t border-dashed border-[#e3dcd1]">
-               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[10.5px] font-bold px-3 py-1.5 [filter:url(#stamp-texture)] select-none text-[#b8462f] bg-[#b8462f]/10 border-[#b8462f]">EXPIRED</span>
+               <span className="inline-flex items-center justify-center -rotate-[3.5deg] border-[1.6px] rounded-[5px] font-mono uppercase tracking-[0.11em] text-[11px] font-extrabold px-3 py-1.5 select-none text-[#b8462f] bg-[#b8462f]/10 border-[#b8462f]">EXPIRED</span>
              </div>
           </div>
         </div>

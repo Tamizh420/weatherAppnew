@@ -26,6 +26,16 @@ const AdminUsers = () => {
     }
   };
 
+  const handleSupplierStatus = async (userId, status) => {
+    try {
+      await api.put(`/admin/users/${userId}/supplier-status`, { status });
+      setUsers(users.map(u => u._id === userId ? { ...u, supplierStatus: status, role: status === 'approved' ? 'supplier' : u.role } : u));
+    } catch (error) {
+      console.error('Error updating supplier status', error);
+      alert('Failed to update status');
+    }
+  };
+
   const handleRoleChange = async (userId, newRole) => {
     try {
       await api.put(`/admin/users/${userId}/role`, { role: newRole });
@@ -107,7 +117,42 @@ const AdminUsers = () => {
         </div>
       )}
 
-      <div className="bg-[#fffdf8] border border-[#e3dcd1] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03),0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
+      {users.filter(u => u.supplierStatus === 'pending').length > 0 && (
+        <div className="mb-12">
+          <h2 className="text-2xl font-brand text-[#132920] mb-4 flex items-center gap-2">
+            Supplier Requests <span className="bg-[#c1571f] text-white text-xs px-2 py-0.5 rounded-full font-sans">{users.filter(u => u.supplierStatus === 'pending').length}</span>
+          </h2>
+          <div className="bg-[#fffdf8] border border-[#e3dcd1] rounded-2xl shadow-sm overflow-hidden">
+            <div className="hidden md:grid grid-cols-[1.5fr_2fr_1.5fr] px-8 pt-6 pb-4 font-mono text-[11px] uppercase tracking-wider text-[#6b665c] font-semibold border-b border-dashed border-[#e3dcd1]">
+              <div>Name</div>
+              <div>Email</div>
+              <div className="text-right">Action</div>
+            </div>
+            <div className="flex flex-col">
+              {users.filter(u => u.supplierStatus === 'pending').map((u) => (
+                <div key={u._id} className="group relative transition-all duration-300 origin-top flex flex-col md:grid md:grid-cols-[1.5fr_2fr_1.5fr] px-5 md:px-8 py-5 items-start md:items-center bg-[#fffdf8] md:bg-transparent border border-[#e3dcd1] md:border-0 rounded-xl md:rounded-none mb-4 md:mb-0 gap-4 md:gap-0 [&:not(:last-child)]:md:border-b [&:not(:last-child)]:border-dashed [&:not(:last-child)]:border-[#e3dcd1]">
+                  <div className="flex flex-col gap-1 w-full md:w-auto border-b border-dashed border-[#e3dcd1] md:border-b-0 pb-3 md:pb-0">
+                    <span className="font-brand text-lg font-semibold text-[#132920]">{u.name}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#6b665c]">ID: {u._id.substring(u._id.length - 6)}</span>
+                  </div>
+                  <div className="text-[#2b2b2b] flex w-full md:w-auto justify-between md:justify-start items-center">
+                    <span className="md:hidden text-[11px] uppercase text-[#a39e93] font-mono font-semibold tracking-wider">Email</span>
+                    <span className="font-medium text-sm">{u.email}</span>
+                  </div>
+                  <div className="w-full md:w-auto mt-2 md:mt-0 flex justify-end gap-3">
+                    <button onClick={() => handleSupplierStatus(u._id, 'approved')} className="bg-[#5b7f5e] hover:bg-[#3f5e42] text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">Approve</button>
+                    <button onClick={() => handleSupplierStatus(u._id, 'rejected')} className="bg-[#b8462f] hover:bg-[#9a3a27] text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">Reject</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div>
+        <h2 className="text-2xl font-brand text-[#132920] mb-4">All Users</h2>
+        <div className="bg-[#fffdf8] border border-[#e3dcd1] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03),0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
         <div className="hidden md:grid grid-cols-[1.5fr_2fr_1fr_1.5fr] px-8 pt-6 pb-4 font-mono text-[11px] uppercase tracking-wider text-[#6b665c] font-semibold border-b border-dashed border-[#e3dcd1]">
           <div>Name</div>
           <div>Email</div>
@@ -160,6 +205,7 @@ const AdminUsers = () => {
             ))
           )}
         </div>
+      </div>
       </div>
     </div>
   );

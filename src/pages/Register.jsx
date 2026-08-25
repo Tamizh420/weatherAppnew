@@ -8,6 +8,7 @@ const Register = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [requestSupplier, setRequestSupplier] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
@@ -20,7 +21,7 @@ const Register = () => {
     setLoading(true);
     
     try {
-      const { data } = await api.post('/auth/register', { name, email, password, role: 'ADMIN' });
+      const { data } = await api.post('/auth/register', { name, email, password, requestSupplier });
       login(data);
       navigate('/dashboard');
     } catch (err) {
@@ -74,7 +75,19 @@ const Register = () => {
               placeholder="••••••••"
             />
           </div>
-          <button type="submit" className="w-full bg-app-primary hover:bg-green-700 text-white rounded-xl px-4 py-3 font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2" disabled={loading}>
+          <div className="flex items-center mt-4">
+            <input
+              id="requestSupplier"
+              type="checkbox"
+              className="h-4 w-4 text-app-primary focus:ring-app-primary border-gray-300 rounded cursor-pointer"
+              checked={requestSupplier}
+              onChange={(e) => setRequestSupplier(e.target.checked)}
+            />
+            <label htmlFor="requestSupplier" className="ml-2 block text-sm text-gray-700 cursor-pointer">
+              Apply to become a Food Supplier
+            </label>
+          </div>
+          <button type="submit" className="w-full bg-app-primary hover:bg-green-700 text-white rounded-xl px-4 py-3 font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-4" disabled={loading}>
             {loading ? 'Creating account...' : <><UserPlus size={18} /> Register</>}
           </button>
         </form>

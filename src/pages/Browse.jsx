@@ -238,10 +238,14 @@ const Browse = () => {
                                         <p className="text-xs text-gray-500 m-0">{listing.quantity} • {listing.pricingType === 'free' ? 'Free' : `$${listing.price}`}</p>
                                         {listing.distanceKm && <p className="text-xs font-medium text-app-primary m-0 mt-1">{listing.distanceKm.toFixed(1)} km away</p>}
                                         <button 
-                                            onClick={() => handleClaim(listing)}
-                                            className="mt-2 text-xs bg-app-primary text-white py-1 px-2 rounded font-medium"
+                                            onClick={() => {
+                                                if (user && listing.supplierId && user._id === (listing.supplierId._id || listing.supplierId)) return;
+                                                handleClaim(listing);
+                                            }}
+                                            className={`mt-2 text-xs bg-app-primary text-white py-1 px-2 rounded font-medium ${(user && listing.supplierId && user._id === (listing.supplierId._id || listing.supplierId)) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            disabled={user && listing.supplierId && user._id === (listing.supplierId._id || listing.supplierId)}
                                         >
-                                            View Details
+                                            {(user && listing.supplierId && user._id === (listing.supplierId._id || listing.supplierId)) ? 'Your Listing' : 'Request to Claim'}
                                         </button>
                                     </div>
                                 </Popup>
@@ -262,6 +266,7 @@ const Browse = () => {
             const isFree = listing.pricingType === 'free';
             const badgeClass = isFree ? 'badge-free' : 'badge-paid';
             const btnClass = isFree ? 'btn-primary' : 'btn-accent';
+            const isOwnListing = user && listing.supplierId && user._id === (listing.supplierId._id || listing.supplierId);
 
             return (
               <div key={listing._id} className="glass-panel rounded-2xl overflow-hidden flex flex-col group glass-panel-hover">
@@ -309,11 +314,11 @@ const Browse = () => {
                        Provider: <span className="text-app-text font-semibold">{listing.supplierId?.name || 'Anonymous'}</span>
                      </p>
                      <button 
-                       className={`w-full py-3 ${btnClass}`}
-                       onClick={() => handleClaim(listing)}
-                       disabled={claiming === listing._id}
+                       className={`w-full py-3 ${btnClass} ${isOwnListing ? 'opacity-50 cursor-not-allowed' : ''}`}
+                       onClick={() => !isOwnListing && handleClaim(listing)}
+                       disabled={claiming === listing._id || isOwnListing}
                      >
-                       {claiming === listing._id ? 'Requesting...' : isFree ? 'Request to Claim' : 'Request to Buy'}
+                       {claiming === listing._id ? 'Requesting...' : isOwnListing ? 'Your Listing' : isFree ? 'Request to Claim' : 'Request to Buy'}
                      </button>
                   </div>
                 </div>
